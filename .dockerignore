@@ -1,0 +1,24 @@
+.venv
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+*.ipynb
+
+.git/
+.gitignore
+
+*.csv
+
+# Training artifacts
+catboost_info/
+train.py
+
+# Documentation (not needed at runtime)
+README.md
+Rubric.txt
+
+# OS junk
+.DS_Store
+Thumbs.db

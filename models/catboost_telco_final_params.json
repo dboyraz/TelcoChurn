@@ -1,0 +1,9 @@
+{
+  "bootstrap_type": "Bernoulli",
+  "learning_rate": 0.10318761275415846,
+  "depth": 8,
+  "l2_leaf_reg": 11.43462550640388,
+  "random_strength": 1.169161354241119,
+  "border_count": 144,
+  "subsample": 0.8207925672652319
+}

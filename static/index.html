@@ -1,0 +1,196 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Telco Churn Predictor</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.5;
+            max-width: 980px;
+        }
+
+        code,
+        pre,
+        textarea {
+            background: #f5f5f5;
+            border-radius: 10px;
+        }
+
+        pre {
+            padding: 12px;
+            overflow-x: auto;
+        }
+
+        code {
+            padding: 2px 6px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            font-size: 13px;
+        }
+
+        button {
+            padding: 10px 14px;
+            border: 0;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .muted {
+            color: #555;
+        }
+
+        .ok {
+            color: #0a7;
+        }
+
+        .err {
+            color: #c00;
+        }
+
+        .box {
+            border: 1px solid #eee;
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Telco Churn Predictor</h1>
+    <p class="muted">This service predicts customer churn probability.</p>
+
+    <div class="box">
+        <h2>Endpoints</h2>
+        <ul>
+            <li><code>GET /</code> → this page</li>
+            <li><code>GET /health</code> → health check</li>
+            <li><code>POST /predict</code> → inference</li>
+            <li><code>GET /docs</code> → interactive API docs (Swagger UI)</li>
+        </ul>
+        <p>Open <a href="/docs">/docs</a> to try requests in your browser.</p>
+    </div>
+
+    <h2>Example request (one-liners)</h2>
+
+    <p><strong>macOS / Linux</strong></p>
+    <pre><code>curl -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" --data-binary "@payload.json"</code></pre>
+
+    <p><strong>Windows PowerShell</strong></p>
+    <pre><code>curl.exe -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" --data-binary "@payload.json"</code></pre>
+
+    <h2>Try it</h2>
+    <p class="muted">Click “Try it”. You can also edit the JSON payload below. </p>
+
+    <div class="box">
+        <textarea id="payload" rows="18">{
+  "gender": "Female",
+  "SeniorCitizen": 0,
+  "Partner": "Yes",
+  "Dependents": "No",
+  "tenure": 2,
+  "PhoneService": "Yes",
+  "MultipleLines": "No",
+  "InternetService": "Fiber optic",
+  "OnlineSecurity": "No",
+  "OnlineBackup": "Yes",
+  "DeviceProtection": "No",
+  "TechSupport": "No",
+  "StreamingTV": "Yes",
+  "StreamingMovies": "No",
+  "Contract": "Month-to-month",
+  "PaperlessBilling": "Yes",
+  "PaymentMethod": "Electronic check",
+  "MonthlyCharges": 70.7,
+  "TotalCharges": 151.65
+}</textarea>
+
+        <div class="row" style="margin-top: 12px;">
+            <button id="tryBtn">Try it → /predict</button>
+            <span id="status" class="muted"></span>
+        </div>
+
+        <h3 style="margin-top: 16px;">Response</h3>
+        <p class="muted" style="margin-top: 8px;">
+            <strong>How to read the response:</strong><br />
+            <code>probabilities</code> is the predicted churn probability for each input record (0.0–1.0).<br />
+            <code>predictions</code> is the final class after applying the <code>threshold</code> (1 = churn, 0 = not
+            churn).<br />
+            <code>n</code> is how many records you sent (1 for a single customer, &gt;1 for a batch).
+        </p>
+
+        <pre id="output" style="min-height: 90px;"></pre>
+    </div>
+
+    <script>
+        const payloadEl = document.getElementById("payload");
+        const statusEl = document.getElementById("status");
+        const outputEl = document.getElementById("output");
+        const btn = document.getElementById("tryBtn");
+
+        function setStatus(text, cls) {
+            statusEl.className = cls || "muted";
+            statusEl.textContent = text || "";
+        }
+
+        btn.addEventListener("click", async () => {
+            outputEl.textContent = "";
+            setStatus("Sending request...", "muted");
+
+            let payload;
+            try {
+                payload = JSON.parse(payloadEl.value);
+            } catch (e) {
+                setStatus("Invalid JSON payload. Please fix and try again.", "err");
+                outputEl.textContent = String(e);
+                return;
+            }
+
+            try {
+                const res = await fetch("/predict", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                const text = await res.text();
+                let data;
+                try { data = JSON.parse(text); } catch { data = text; }
+
+                if (!res.ok) {
+                    setStatus(`Error ${res.status} from /predict`, "err");
+                } else {
+                    setStatus("Success ✅", "ok");
+                }
+
+                outputEl.textContent = typeof data === "string"
+                    ? data
+                    : JSON.stringify(data, null, 2);
+
+            } catch (e) {
+                setStatus("Request failed. Is the server running?", "err");
+                outputEl.textContent = String(e);
+            }
+        });
+    </script>
+</body>
+
+</html>

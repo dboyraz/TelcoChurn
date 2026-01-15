@@ -1,0 +1,69 @@
+{
+  "model_type": "catboost",
+  "cat_features": [
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "num_features": [
+    "SeniorCitizen",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "addon_cols": [
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "MultipleLines"
+  ],
+  "feature_order": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges",
+    "YesAddonCount"
+  ],
+  "best_params": {
+    "bootstrap_type": "Bernoulli",
+    "learning_rate": 0.10318761275415846,
+    "depth": 8,
+    "l2_leaf_reg": 11.43462550640388,
+    "random_strength": 1.169161354241119,
+    "border_count": 144,
+    "subsample": 0.8207925672652319
+  },
+  "csv_filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+  "random_state": 42,
+  "test_size": 0.2
+}
