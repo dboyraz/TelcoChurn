@@ -62,7 +62,7 @@ Then open:
 
 ### 3) Test inside Docker (from your host)
 
-Use the 'Try it' button on the homepage or the following `curl` commands:
+Use the  `Try it` button on the homepage or the following `curl` commands:
 
 **macOS / Linux**
 
@@ -110,9 +110,9 @@ The service will start on:
 
 ---
 
-### 4) Run a test prediction (using `payload.json`)
+### 3) Run a test prediction (using `payload.json`)
 
-Use the 'Try it' button on the homepage or the following `curl` commands:
+Use the  `Try it` button on the homepage or the following `curl` commands:
 
 **macOS / Linux**
 
